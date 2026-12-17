@@ -35,6 +35,23 @@ body {
   color: var(--color-tinta);
   font-family: var(--font-sans);
   overscroll-behavior-y: none;
+  /* iOS Safari: jangan memperbesar teks sendiri saat layar diputar, dan jangan tampilkan menu salin
+     gambar saat ditekan lama. */
+  -webkit-text-size-adjust: 100%;
+  -webkit-touch-callout: none;
+}
+
+/* Di mode Layar Utama iPhone, latar di belakang area poni mengikuti warna header. */
+@media (display-mode: standalone) {
+  html {
+    background: var(--color-merah-700);
+  }
+}
+
+img,
+button {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 #root {

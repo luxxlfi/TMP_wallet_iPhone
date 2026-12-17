@@ -5,6 +5,7 @@ import type { Address, Hex } from 'viem'
 import { TGE_BLOCK } from '../config'
 import { gapsToRanges, loadActivity, makeChunks, mergeItems, rangesToGaps, saveActivity, scanChunks, type ActItem } from './activity'
 import { explainError, publicClient, readSnapshot, waitReceipt, type Snapshot } from './chain'
+import { requestPersistentStorage } from './pwa'
 import { createVault, loadVault, newPrivateKey, unlockKey, wipeVault, type VaultMeta } from './vault'
 
 type ScanState = { active: boolean; done: number; total: number; incomplete: boolean }
@@ -164,6 +165,8 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     const pk = newPrivateKey()
     const block = await publicClient.getBlockNumber()
     const m = await createVault(pk, pin, name, block)
+    // Di web: minta browser agar dompet terenkripsi tidak dihapus otomatis.
+    void requestPersistentStorage()
     setMeta(m)
     setActivity([])
     setSnapshot(null)
@@ -173,6 +176,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
   const importWallet = useCallback(async (pk: Hex, name: string, pin: string) => {
     const m = await createVault(pk, pin, name, TGE_BLOCK)
+    void requestPersistentStorage()
     setMeta(m)
     setActivity([])
     setSnapshot(null)

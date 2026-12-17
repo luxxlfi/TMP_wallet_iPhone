@@ -1,5 +1,5 @@
 import { Clipboard } from '@capacitor/clipboard'
-import { AlertTriangle, ArrowLeft, Copy, KeyRound, Loader2, Plus } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, Copy, KeyRound, Loader2, Plus, PlusSquare, Share } from 'lucide-react'
 import { useState } from 'react'
 import type { Hex } from 'viem'
 import { Coin } from '../components/Art'
@@ -7,6 +7,7 @@ import { PinPad } from '../components/PinPad'
 import { NETWORK_NAME } from '../config'
 import { useBackHandler } from '../lib/back'
 import { explainError } from '../lib/chain'
+import { needsInstallHint } from '../lib/pwa'
 import { isValidPrivateKey, normalizePrivateKey } from '../lib/vault'
 import { useWallet } from '../lib/wallet'
 
@@ -24,6 +25,8 @@ export default function Onboarding({ onStart, onFinish }: { onStart: () => void;
   const [backupKey, setBackupKey] = useState<Hex | null>(null)
   const [saved, setSaved] = useState(false)
   const [copied, setCopied] = useState(false)
+  // iPhone yang masih di tab Safari: ajak pasang ke Layar Utama dulu, karena penyimpanannya terpisah.
+  const [installHint, setInstallHint] = useState(() => needsInstallHint())
 
   const pkValid = isValidPrivateKey(normalizePrivateKey(pkText))
 
@@ -86,15 +89,19 @@ export default function Onboarding({ onStart, onFinish }: { onStart: () => void;
             <h1 className="mt-5 text-[30px] font-extrabold leading-tight">TMP Wallet</h1>
             <p className="mt-1 text-[15px] text-white/90">Token Merah Putih · uji coba {NETWORK_NAME}</p>
           </div>
-          <div className="w-full space-y-3">
-            <p className="mx-auto mb-2 max-w-xs text-[12.5px] text-white/85">Token di aplikasi ini adalah token uji: tidak bernilai dan tidak dapat diperjualbelikan.</p>
-            <button onClick={() => begin('create')} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-white py-4 text-base font-extrabold text-merah-700 shadow-lg active:scale-[0.99]">
-              <Plus size={20} /> Buat Dompet Baru
-            </button>
-            <button onClick={() => begin('import')} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-white/15 py-4 text-base font-bold text-white ring-1 ring-white/40 active:scale-[0.99]">
-              <KeyRound size={20} /> Pulihkan dengan Kunci Privat
-            </button>
-          </div>
+          {installHint ? (
+            <InstallHint onSkip={() => setInstallHint(false)} />
+          ) : (
+            <div className="w-full space-y-3">
+              <p className="mx-auto mb-2 max-w-xs text-[12.5px] text-white/85">Token di aplikasi ini adalah token uji: tidak bernilai dan tidak dapat diperjualbelikan.</p>
+              <button onClick={() => begin('create')} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-white py-4 text-base font-extrabold text-merah-700 shadow-lg active:scale-[0.99]">
+                <Plus size={20} /> Buat Dompet Baru
+              </button>
+              <button onClick={() => begin('import')} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-white/15 py-4 text-base font-bold text-white ring-1 ring-white/40 active:scale-[0.99]">
+                <KeyRound size={20} /> Pulihkan dengan Kunci Privat
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -159,6 +166,10 @@ export default function Onboarding({ onStart, onFinish }: { onStart: () => void;
         </div>
       )}
 
+      {step === 'welcome' && installHint && (
+        <p className="pb-4 text-center text-[11.5px] text-white/70">Token uji · tidak bernilai · {NETWORK_NAME}</p>
+      )}
+
       {step === 'working' && (
         <div className="flex flex-1 flex-col items-center justify-center gap-4">
           <Loader2 className="animate-spin" size={48} />
@@ -209,6 +220,38 @@ export default function Onboarding({ onStart, onFinish }: { onStart: () => void;
           </button>
         </div>
       )}
+    </div>
+  )
+}
+
+/**
+ * Petunjuk pasang ke Layar Utama untuk iPhone yang masih membuka lewat tab Safari.
+ * Safari menghapus data situs yang tidak dibuka 7 hari, dan tab Safari tidak berbagi penyimpanan
+ * dengan aplikasi di Layar Utama. Dompet yang dibuat di sini tidak akan muncul di ikon Layar Utama.
+ */
+function InstallHint({ onSkip }: { onSkip: () => void }) {
+  const steps = [
+    { icon: <Share size={18} />, text: 'Ketuk tombol Bagikan di bagian bawah Safari' },
+    { icon: <PlusSquare size={18} />, text: 'Pilih "Tambahkan ke Layar Utama", lalu ketuk Tambah' },
+    { icon: <Coin className="h-[18px] w-[18px]" />, text: 'Buka TMP Wallet dari ikon di Layar Utama, lalu buat dompet di sana' },
+  ]
+  return (
+    <div className="w-full rounded-2xl bg-white/12 p-4 text-left ring-1 ring-white/30">
+      <h2 className="text-[16px] font-extrabold">Pasang dulu ke Layar Utama</h2>
+      <p className="mt-1 text-[12.5px] text-white/85">
+        Dompet yang dibuat di tab Safari bisa terhapus otomatis dan tidak ikut ke ikon Layar Utama.
+      </p>
+      <ol className="mt-3 space-y-2.5">
+        {steps.map((s, i) => (
+          <li key={i} className="flex items-center gap-3 text-[13.5px] font-semibold">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-merah-700">{s.icon}</span>
+            <span>{s.text}</span>
+          </li>
+        ))}
+      </ol>
+      <button onClick={onSkip} className="mt-4 w-full py-2 text-center text-[12.5px] font-semibold text-white/75 underline">
+        Tetap lanjut di Safari (tidak disarankan)
+      </button>
     </div>
   )
 }
