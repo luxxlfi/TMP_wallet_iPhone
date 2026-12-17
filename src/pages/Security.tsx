@@ -1,10 +1,10 @@
-import { Clipboard } from '@capacitor/clipboard'
 import { AlertTriangle, Copy, KeyRound, PencilLine, Trash2, Wallet } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Page } from '../components/Layout'
 import { PinPad, PinSheet } from '../components/PinPad'
 import { Sheet } from '../components/Sheet'
+import { copyText } from '../lib/platform'
 import { changePin, renameVault, unlockKey } from '../lib/vault'
 import { useWallet } from '../lib/wallet'
 
@@ -28,7 +28,7 @@ export default function Security() {
   if (!meta) return null
 
   const copyAddr = async () => {
-    await Clipboard.write({ string: meta.address })
+    await copyText(meta.address)
     setCopied(true)
     setTimeout(() => setCopied(false), 1500)
   }
@@ -129,7 +129,7 @@ export default function Security() {
         <button
           className="btn-garis mt-3 w-full"
           onClick={async () => {
-            if (revealed) await Clipboard.write({ string: revealed })
+            if (revealed) await copyText(revealed)
           }}
         >
           <Copy size={16} /> Salin kunci privat

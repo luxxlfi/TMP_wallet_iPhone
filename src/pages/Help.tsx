@@ -4,6 +4,14 @@ import { Page, TestnetNote } from '../components/Layout'
 
 const FAQ: { q: string; a: string }[] = [
   {
+    q: 'Bagaimana cara memasang aplikasi di iPhone?',
+    a: 'Buka tautan aplikasi di Safari, ketuk tombol Bagikan (kotak dengan panah ke atas), pilih "Tambahkan ke Layar Utama", lalu ketuk Tambah. Setelah itu selalu buka dari ikon TMP Wallet di Layar Utama, bukan dari Safari.',
+  },
+  {
+    q: 'Kenapa harus dibuka dari ikon Layar Utama?',
+    a: 'Penyimpanan tab Safari dan aplikasi Layar Utama terpisah, dan Safari bisa menghapus data situs yang tidak dibuka 7 hari. Dompet yang dibuat lewat ikon Layar Utama tersimpan di sana dan tidak terhapus otomatis.',
+  },
+  {
     q: 'Bagaimana cara mendapat token uji?',
     a: 'Buka menu Terima (tombol koin TMP di tengah bawah), salin alamat dompet, lalu kirim ke admin. Admin mengirim TMP uji dan sedikit tBNB untuk biaya.',
   },

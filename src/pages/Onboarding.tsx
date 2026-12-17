@@ -1,12 +1,11 @@
-import { Clipboard } from '@capacitor/clipboard'
 import { AlertTriangle, ArrowLeft, Copy, KeyRound, Loader2, Plus, PlusSquare, Share } from 'lucide-react'
 import { useState } from 'react'
 import type { Hex } from 'viem'
 import { Coin } from '../components/Art'
 import { PinPad } from '../components/PinPad'
 import { NETWORK_NAME } from '../config'
-import { useBackHandler } from '../lib/back'
 import { explainError } from '../lib/chain'
+import { copyText } from '../lib/platform'
 import { needsInstallHint } from '../lib/pwa'
 import { isValidPrivateKey, normalizePrivateKey } from '../lib/vault'
 import { useWallet } from '../lib/wallet'
@@ -68,11 +67,6 @@ export default function Onboarding({ onStart, onFinish }: { onStart: () => void;
     else if (step === 'pin2') setStep('pin')
     setResetKey((k) => k + 1)
   }
-
-  // Tombol kembali Android: mundur satu langkah; diabaikan saat memproses dan di layar cadangan kunci.
-  useBackHandler(step !== 'welcome', () => {
-    if (step === 'name' || step === 'pin' || step === 'pin2') back()
-  })
 
   return (
     <div className="app-frame header-flag pt-safe pb-safe flex flex-col text-white">
@@ -187,7 +181,7 @@ export default function Onboarding({ onStart, onFinish }: { onStart: () => void;
           <div className="mt-4 break-all rounded-2xl bg-black/35 px-4 py-4 font-mono text-[13px]">{backupKey}</div>
           <button
             onClick={async () => {
-              await Clipboard.write({ string: backupKey })
+              await copyText(backupKey)
               setCopied(true)
             }}
             className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-white/15 py-3 font-bold ring-1 ring-white/40"

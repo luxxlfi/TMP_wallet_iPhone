@@ -1,99 +1,114 @@
-# TMP Wallet Testnet (APK Android)
+# TMP Wallet Testnet (versi iPhone)
 
-Aplikasi dompet untuk penguji Token Merah Putih (TMP) di **BSC Testnet (chain 97)**. Tampilannya mengikuti mockup
-prototype wallet. Semua angka saldo, stake, tier, dan riwayat dibaca langsung dari kontrak TMP di testnet, bukan data dummy.
+Dompet untuk penguji Token Merah Putih (TMP) di **BSC Testnet (chain 97)**, dalam bentuk aplikasi web yang dipasang ke
+Layar Utama iPhone. Semua saldo, stake, tier, dan riwayat dibaca langsung dari kontrak TMP di testnet.
 
 > Token uji coba tidak memiliki nilai dan tidak dapat diperjualbelikan. Aplikasi ini hanya untuk testnet.
 
-Ingin ikut mengembangkan, misalnya versi web untuk iPhone? Baca dulu [Panduan Kontributor](docs/PANDUAN-KONTRIBUTOR.md).
+Alamat aplikasi: **https://tmp-wallet-iphone.vercel.app**
+
+## Cara memasang di iPhone
+
+1. Buka alamat di atas dengan **Safari** (bukan Chrome atau browser lain).
+2. Ketuk tombol **Bagikan** (kotak dengan panah ke atas di bagian bawah layar).
+3. Pilih **Tambahkan ke Layar Utama**, lalu ketuk **Tambah**.
+4. Buka aplikasi dari ikon **TMP Wallet** di Layar Utama. Selanjutnya selalu buka dari ikon itu.
+
+Penyimpanan tab Safari dan aplikasi Layar Utama terpisah. Dompet yang dibuat di tab Safari tidak muncul di ikon Layar
+Utama, dan Safari bisa menghapus data situs yang tidak dibuka 7 hari. Karena itu layar awal menampilkan petunjuk pasang
+dulu bila aplikasi masih dibuka dari tab Safari.
+
+## Cara memakai
+
+1. **Buat Dompet Baru** > isi nama > buat PIN 6 angka.
+2. **Simpan kunci privat** yang ditampilkan. Ini satu-satunya cara memulihkan dompet bila aplikasi dihapus atau ganti HP.
+3. Buka **Terima**, salin alamat dompet, kirim ke admin untuk diisi TMP uji dan sedikit tBNB (biaya transaksi).
+4. Coba kirim TMP, stake 3/12/36 bulan, lihat tier naik, buka Token Terkunci dan Aktivitas.
+5. Jangan pernah membagikan kunci privat atau PIN kepada siapa pun, termasuk admin.
 
 ## Fitur
 
 | Fitur | Status |
 | --- | --- |
-| Buat dompet baru (kunci dibuat di HP) / pulihkan dengan kunci privat | Nyata |
-| PIN 6 angka untuk membuka aplikasi dan menyetujui setiap transaksi; terkunci otomatis setelah 2 menit di latar belakang | Nyata |
+| Buat dompet baru (kunci dibuat di perangkat) / pulihkan dengan kunci privat | Nyata |
+| PIN 6 angka untuk membuka aplikasi dan menyetujui transaksi; terkunci otomatis setelah 2 menit di latar belakang | Nyata |
 | Saldo TMP, saldo tBNB (biaya gas), total terkunci | Nyata (kontrak token & StakingTier) |
-| Kirim TMP, Terima (alamat + kode QR) | Nyata |
-| Kirim tBNB (biaya gas), misalnya dari dompet master ke penguji | Nyata (transaksi biasa, 21.000 gas) |
+| Kirim TMP dan tBNB, Terima (alamat + kode QR, salin, bagikan) | Nyata |
 | Stake 3/12/36 bulan (bobot ×1/×2/×4) dalam satu transaksi (permit EIP-2612) | Nyata |
-| Tier Warga/Penggerak/Pelopor/Tokoh dan poin tier | Nyata (`tierOf`, `tierPoints`, `tierThresholds`) |
-| Token Terkunci: daftar kunci, tanggal buka, tarik ke dompet setelah masa kunci | Nyata |
+| Tier Warga/Penggerak/Pelopor/Tokoh dan poin tier | Nyata |
+| Token Terkunci: daftar kunci, tanggal buka, tarik setelah masa kunci | Nyata |
 | Aktivitas: riwayat event Transfer TMP, buka di BscScan | Nyata |
 | Grafik di halaman Aset | Riwayat saldo TMP (bukan harga) |
-| Reward, tukar poin/voucher, kafe, konser, TV, SuperApp | Tampilan saja (tahap 2, butuh server penawaran bertanda tangan) |
+| Reward, tukar poin/voucher, kafe, konser, TV, SuperApp | Tampilan saja (tahap berikutnya) |
 
 Yang sengaja **tidak** ada (sesuai whitepaper): harga Rupiah, tombol "Cairkan", pembayaran dengan TMP, imbal hasil stake.
+
+## Cara kerja
+
+- Aplikasi web statis: Vite + React + TypeScript + Tailwind, dengan viem untuk blockchain. Tidak ada server atau
+  backend milik kita; hosting hanya menyajikan file statis.
+- Browser langsung membaca data dan mengirim transaksi ke RPC publik BSC Testnet. Saldo, transaksi, dan kunci tidak
+  pernah lewat hosting.
+- Kunci privat dibuat di perangkat, dienkripsi AES-GCM 256 dengan kunci turunan PIN (PBKDF2-SHA256, 300.000
+  iterasi), lalu disimpan di `localStorage` aplikasi. Setelah dompet dibuat, aplikasi meminta penyimpanan permanen ke
+  browser (`navigator.storage.persist`).
+- Enkripsi memakai Web Crypto yang hanya tersedia lewat HTTPS atau `localhost`.
 
 ## Struktur
 
 ```text
-src/config.ts         alamat kontrak testnet, RPC, nama tier, durasi stake, MASTER_WALLETS
-src/abi.ts            ABI token & StakingTier (diambil dari tmp-project/out)
-src/lib/vault.ts      kunci privat terenkripsi AES-GCM (PBKDF2 300.000 iterasi dari PIN), disimpan di HP
-src/lib/chain.ts      baca data (multicall), kirim, stake (permit), tarik, pesan error berbahasa Indonesia
-src/lib/activity.ts   pemindaian riwayat Transfer per 9.000 blok; rentang yang gagal dicoba lagi otomatis
-src/lib/wallet.tsx    state dompet, muat ulang tiap 15 detik, kunci otomatis
-src/pages/*           layar aplikasi
-android/              proyek Android (Capacitor 9)
+index.html             meta tag iPhone (apple-touch-icon, mode layar penuh), tautan manifest
+public/manifest.webmanifest  nama, ikon, warna, mode standalone
+public/icons/          ikon aplikasi (dibuat dari public/images/logo-coin.png dengan latar merah)
+src/config.ts          jaringan, RPC, alamat kontrak, MASTER_WALLETS, durasi stake, APP_VERSION
+src/abi.ts             ABI token TMP dan StakingTier
+src/lib/vault.ts       membuat, menyimpan, dan membuka kunci terenkripsi; hitungan PIN salah
+src/lib/chain.ts       baca data (multicall), kirim TMP/tBNB, stake (permit), tarik, pesan error
+src/lib/activity.ts    riwayat transaksi dari event Transfer, per 9.000 blok
+src/lib/wallet.tsx     state dompet, muat ulang tiap 15 detik, kunci otomatis
+src/lib/platform.ts    penyimpanan, papan klip, bagikan, buka tautan (API web)
+src/lib/pwa.ts         deteksi iPhone dan mode Layar Utama, minta penyimpanan permanen
+src/components/        Layout, PinPad, Sheet, TxStatus, Art
+src/pages/             layar aplikasi; rute di src/App.tsx (HashRouter)
 ```
 
-## Membangun APK
+## Pengembangan
 
-Prasyarat di laptop ini: Node.js, JDK 21 (`C:\Program Files\Java\jdk-21.0.11`), Android SDK di `D:\Android`.
+Butuh Node.js 22 atau lebih baru.
 
 ```bash
 npm install
+npm run dev          # http://localhost:5173
 npm run typecheck
-npm run sync                     # build web + salin ke android/
-cd android
-# PowerShell: $env:JAVA_HOME="C:\Program Files\Java\jdk-21.0.11"
-./gradlew assembleDebug
+npm run build        # hasil di dist/
+npm run preview
 ```
 
-Hasil: `android/app/build/outputs/apk/debug/app-debug.apk` (butuh Android 8.0 ke atas).
+Untuk mencoba di iPhone, pakai alamat HTTPS dari Vercel. Membuka `http://192.168.x.x:5173` dari iPhone tidak bisa
+dipakai untuk membuat atau membuka dompet karena Web Crypto butuh konteks aman.
 
-Pengaturan keamanan APK penguji: build debug dibuat **tidak debuggable** (`android/app/build.gradle`), inspeksi WebView
-dimatikan (`capacitor.config.ts`), dan cadangan otomatis Android dimatikan (`AndroidManifest.xml` +
-`res/xml/data_extraction_rules.xml`). Untuk men-debug di HP sendiri, ubah sementara `debuggable false` menjadi `true`.
+### Deploy
 
-**Penting untuk pembaruan:** APK debug ditandatangani dengan kunci debug di laptop ini
-(`C:\Users\ASUS\.android\debug.keystore`). Pembaruan APK hanya bisa dipasang di atas versi lama bila ditandatangani
-kunci yang sama. Jangan hapus file itu. Bila kunci berganti, penguji harus menghapus aplikasi lama dan memulihkan
-dompet dengan kunci privat yang sudah mereka cadangkan. Naikkan `versionCode` di `android/app/build.gradle` setiap rilis.
+Proyek tersambung ke Vercel. Setiap push ke `main` otomatis dibangun dan dipublikasikan ke alamat di atas. Pengaturan:
+framework Vite, perintah build `npm run build`, folder output `dist`, tanpa aturan rewrite (aplikasi memakai HashRouter).
 
-## Uji lokal tanpa menyentuh testnet
-
-Gunakan fork lokal (anvil) agar transaksi uji tidak masuk testnet sungguhan:
+### Uji lokal tanpa menyentuh testnet
 
 ```bash
 anvil --fork-url https://bsc-testnet-rpc.publicnode.com --chain-id 97 --block-base-fee-per-gas 0 --gas-price 100000000
 VITE_RPC_URL=http://127.0.0.1:8545 npm run dev
 ```
 
-Catatan: RPC publik hanya menyimpan state ±10.000 blok terakhir (±70 menit), jadi fork perlu dimulai ulang setelah itu.
+## Keamanan
 
-## Sebelum dibagikan ke penguji
-
-1. `MASTER_WALLETS` di `src/config.ts` berisi alamat dompet master (dompet di HP pengembang dan akun master di laptop),
-   supaya kiriman dari alamat itu tampil sebagai "Token uji dari Dompet Master". Ubah daftar ini bila master berganti, lalu build ulang.
-2. Dompet master menerima ±200 juta TMP dari TestnetWallet (blok likuiditas testnet) lewat transaksi Admin.
-3. Setiap penguji mendapat 15 juta TMP + ±0,002 tBNB untuk biaya gas.
-
-## Panduan singkat untuk penguji
-
-1. Pasang `app-debug.apk` (izinkan "Pasang aplikasi tidak dikenal" untuk aplikasi pengirim file).
-   Play Protect mungkin memberi peringatan karena aplikasi tidak berasal dari Play Store.
-2. Buka aplikasi > **Buat Dompet Baru** > isi nama > buat PIN 6 angka.
-3. **Simpan kunci privat** yang ditampilkan di tempat aman. Tanpa kunci ini dompet tidak bisa dipulihkan bila aplikasi
-   terhapus atau HP berganti (data dompet sengaja tidak ikut cadangan Google).
-4. Buka **Terima**, kirim alamat dompet ke admin untuk diisi token uji.
-5. Coba: kirim TMP ke penguji lain, stake 3/12/36 bulan, lihat tier naik, lihat Token Terkunci dan Aktivitas.
-6. Jangan pernah membagikan kunci privat atau PIN kepada siapa pun, termasuk admin.
+- Tidak ada `console.log`, pengiriman, atau penyimpanan kunci privat dan PIN dalam bentuk terbuka.
+- Tidak ada skrip pihak ketiga (analytics, chat, iklan, CDN). Di dompet web, skrip apa pun bisa membaca isi halaman.
+- Repo ini tidak membutuhkan rahasia apa pun. File `.env*` diabaikan git.
+- PIN 6 angka melindungi dari pemakaian sembarangan, bukan dari peretas yang memegang salinan penyimpanan perangkat.
+  Untuk mainnet, whitepaper §9.4 meminta dompet MPC.
 
 ## Keterbatasan yang diketahui
 
 - Riwayat dibaca dari RPC publik; sebagian node membuang riwayat lama. Aplikasi mencatat rentang yang gagal dan
-  mencoba lagi tiap 2 menit; riwayat lengkap selalu bisa dilihat di BscScan (tautan di halaman Aktivitas).
-  Saldo, stake, dan tier tidak terpengaruh karena dibaca langsung dari kontrak.
-- Menurut whitepaper §9.4, produk sungguhan memakai MPC. Kunci privat di HP hanya untuk uji coba testnet ini.
+  mencoba lagi tiap 2 menit. Riwayat lengkap selalu bisa dilihat di BscScan.
+- Dompet terikat ke alamat situs. Bila alamat situs berganti, pengguna harus memulihkan dompet dengan kunci privat.

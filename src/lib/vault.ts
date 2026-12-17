@@ -1,11 +1,11 @@
-import { Preferences } from '@capacitor/preferences'
+import { storage } from './platform'
 import type { Address, Hex } from 'viem'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 
 /**
  * Penyimpanan kunci dompet di HP.
  * Kunci privat dibuat di perangkat, dienkripsi AES-GCM 256 dengan kunci turunan PIN (PBKDF2-SHA256),
- * lalu disimpan di penyimpanan aplikasi. Kunci tidak pernah dikirim ke mana pun.
+ * lalu disimpan di penyimpanan browser (localStorage) milik aplikasi. Kunci tidak pernah dikirim ke mana pun.
  * Catatan testnet: PIN 6 angka melindungi dari pemakaian sembarangan, bukan dari peretas yang
  * memegang salinan penyimpanan HP. Untuk mainnet, whitepaper §9.4 meminta dompet MPC.
  */
@@ -53,7 +53,7 @@ async function deriveKey(pin: string, salt: Uint8Array<ArrayBuffer>, iterations:
 }
 
 async function readStored(): Promise<Stored | null> {
-  const { value } = await Preferences.get({ key: VAULT_KEY })
+  const value = storage.get(VAULT_KEY)
   return value ? (JSON.parse(value) as Stored) : null
 }
 
@@ -85,13 +85,13 @@ export async function createVault(privateKey: Hex, pin: string, name: string, st
   const address = privateKeyToAccount(privateKey).address
   const meta: VaultMeta = { address, name: name.trim() || 'Penguji TMP', startBlock: startBlock.toString(), createdAt: Date.now() }
   const stored: Stored = { v: 1, ...meta, ...(await encryptKey(privateKey, pin)) }
-  await Preferences.set({ key: VAULT_KEY, value: JSON.stringify(stored) })
-  await Preferences.remove({ key: FAIL_KEY })
+  storage.set(VAULT_KEY, JSON.stringify(stored))
+  storage.remove(FAIL_KEY)
   return meta
 }
 
 async function failState(): Promise<{ count: number; until: number }> {
-  const { value } = await Preferences.get({ key: FAIL_KEY })
+  const value = storage.get(FAIL_KEY)
   return value ? JSON.parse(value) : { count: 0, until: 0 }
 }
 
@@ -105,12 +105,12 @@ export async function unlockKey(pin: string): Promise<Hex> {
   try {
     const key = await deriveKey(pin, fromB64(s.salt), s.iter)
     const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(s.iv) }, key, fromB64(s.ct))
-    await Preferences.remove({ key: FAIL_KEY })
+    storage.remove(FAIL_KEY)
     return dec.decode(pt) as Hex
   } catch {
     const count = fail.count + 1
     const until = count >= 5 ? Date.now() + Math.min(30_000 * 2 ** (count - 5), 15 * 60_000) : 0
-    await Preferences.set({ key: FAIL_KEY, value: JSON.stringify({ count, until }) })
+    storage.set(FAIL_KEY, JSON.stringify({ count, until }))
     throw new WrongPinError()
   }
 }
@@ -120,18 +120,18 @@ export async function changePin(oldPin: string, newPin: string): Promise<void> {
   if (!s) throw new Error('Dompet belum dibuat di HP ini.')
   const privateKey = await unlockKey(oldPin)
   const stored: Stored = { ...s, ...(await encryptKey(privateKey, newPin)) }
-  await Preferences.set({ key: VAULT_KEY, value: JSON.stringify(stored) })
+  storage.set(VAULT_KEY, JSON.stringify(stored))
 }
 
 export async function renameVault(name: string): Promise<void> {
   const s = await readStored()
   if (!s) return
-  await Preferences.set({ key: VAULT_KEY, value: JSON.stringify({ ...s, name: name.trim() || s.name }) })
+  storage.set(VAULT_KEY, JSON.stringify({ ...s, name: name.trim() || s.name }))
 }
 
 export async function wipeVault(): Promise<void> {
   const s = await readStored()
-  await Preferences.remove({ key: VAULT_KEY })
-  await Preferences.remove({ key: FAIL_KEY })
-  if (s) await Preferences.remove({ key: `tmp.activity.${s.address.toLowerCase()}` })
+  storage.remove(VAULT_KEY)
+  storage.remove(FAIL_KEY)
+  if (s) storage.remove(`tmp.activity.${s.address.toLowerCase()}`)
 }

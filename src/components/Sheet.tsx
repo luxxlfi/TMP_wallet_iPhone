@@ -1,7 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
-import { useBackHandler } from '../lib/back'
 
 type SheetProps = {
   open: boolean
@@ -19,11 +18,6 @@ export function Sheet({ open, onClose, title, children, dismissable = true }: Sh
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose, dismissable])
-
-  // Tombol kembali Android menutup panel (diabaikan saat proses berjalan).
-  useBackHandler(open, () => {
-    if (dismissable) onClose()
-  })
 
   if (!open) return null
   // Dirender langsung ke <body> agar selalu di atas navigasi bawah dan header.

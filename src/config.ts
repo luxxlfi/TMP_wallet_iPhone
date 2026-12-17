@@ -67,4 +67,4 @@ export const DURATIONS = [
 
 export const MONTH_SECONDS = (365 * 24 * 60 * 60) / 12
 
-export const APP_VERSION = '0.1.2-testnet'
+export const APP_VERSION = '0.2.0-iphone'

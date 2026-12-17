@@ -1,4 +1,4 @@
-import { Preferences } from '@capacitor/preferences'
+import { storage } from './platform'
 import { parseAbiItem, type Address, type Hex } from 'viem'
 import { CONTRACTS, LOGS_BLOCK_RANGE, MASTER_WALLETS } from '../config'
 import { logsClient, publicClient } from './chain'
@@ -34,13 +34,13 @@ const storeKey = (a: Address) => `tmp.activity.${a.toLowerCase()}`
 const same = (a?: string | null, b?: string | null) => !!a && !!b && a.toLowerCase() === b.toLowerCase()
 
 export async function loadActivity(address: Address, startBlock: bigint): Promise<ActivityStore> {
-  const { value } = await Preferences.get({ key: storeKey(address) })
+  const value = storage.get(storeKey(address))
   if (value) return JSON.parse(value) as ActivityStore
   return { lastScanned: (startBlock - 1n).toString(), items: [] }
 }
 
 export async function saveActivity(address: Address, store: ActivityStore): Promise<void> {
-  await Preferences.set({ key: storeKey(address), value: JSON.stringify(store) })
+  storage.set(storeKey(address), JSON.stringify(store))
 }
 
 export function classify(me: Address, from: Address, to: Address): { kind: ActKind; counterparty: Address } {

@@ -1,7 +1,7 @@
-import { Browser } from '@capacitor/browser'
 import { CheckCircle2, ExternalLink, Loader2, XCircle } from 'lucide-react'
 import type { Hex } from 'viem'
 import { EXPLORER } from '../config'
+import { openUrl } from '../lib/platform'
 import { Sheet } from './Sheet'
 
 export type TxStage =
@@ -10,7 +10,7 @@ export type TxStage =
   | { kind: 'done'; hash: Hex; ok: boolean }
   | { kind: 'error'; message: string }
 
-export const openExplorer = (path: string) => void Browser.open({ url: `${EXPLORER}${path}` })
+export const openExplorer = (path: string) => openUrl(`${EXPLORER}${path}`)
 
 type Props = {
   stage: TxStage

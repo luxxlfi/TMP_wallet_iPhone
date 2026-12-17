@@ -23,7 +23,7 @@ export function fmtInt(n: bigint | number): string {
 
 /** Ketikan pengguna -> tampilan rapi: hanya angka & satu koma, titik ribuan otomatis, maks 6 desimal. */
 export function formatAmountInput(typed: string): string {
-  // Banyak keyboard Android memakai titik untuk desimal. Titik di akhir ketikan tidak mungkin berasal dari
+  // Keyboard angka di HP sering memakai titik untuk desimal. Titik di akhir ketikan tidak mungkin berasal dari
   // pemisah ribuan otomatis, jadi dianggap koma desimal (mis. "0." lalu "002" menjadi "0,002").
   const typedDec = typed.endsWith('.') && !typed.includes(',') ? `${typed.slice(0, -1)},` : typed
   const raw = typedDec.replace(/[^0-9,]/g, '')

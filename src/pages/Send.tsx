@@ -1,4 +1,3 @@
-import { Clipboard } from '@capacitor/clipboard'
 import { ClipboardPaste, Send as SendIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { getAddress, isAddress, type Address } from 'viem'
@@ -9,6 +8,7 @@ import { TxStatusSheet, type TxStage } from '../components/TxStatus'
 import { CONTRACTS, GAS_PRICE, NETWORK_NAME } from '../config'
 import { estimateBnbFee, estimateTransferFee, explainError, sendBnb, sendTmp } from '../lib/chain'
 import { fmtFee, fmtToken, formatAmountInput, parseAmountInput, shortAddr, weiToInput } from '../lib/format'
+import { readText } from '../lib/platform'
 import { PinLockedError, WrongPinError } from '../lib/vault'
 import { useWallet } from '../lib/wallet'
 
@@ -68,12 +68,9 @@ export default function Send() {
   }
 
   const paste = async () => {
-    try {
-      const { value } = await Clipboard.read()
-      setToText(String(value).trim())
-    } catch {
-      /* izin clipboard ditolak: pengguna bisa menempel manual */
-    }
+    // Bila izin papan klip ditolak, hasilnya kosong dan pengguna bisa menempel manual.
+    const value = await readText()
+    if (value) setToText(value.trim())
   }
 
   const submit = async (pin: string) => {

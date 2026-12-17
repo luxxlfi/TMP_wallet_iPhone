@@ -1,11 +1,10 @@
-import { Clipboard } from '@capacitor/clipboard'
-import { Share } from '@capacitor/share'
 import { Check, Copy, Share2 } from 'lucide-react'
 import QRCode from 'qrcode'
 import { useEffect, useState } from 'react'
 import { Page, TestnetNote } from '../components/Layout'
 import { NETWORK_NAME } from '../config'
 import { tmpId } from '../lib/format'
+import { copyText, shareText } from '../lib/platform'
 import { useWallet } from '../lib/wallet'
 
 export default function Receive() {
@@ -21,19 +20,15 @@ export default function Receive() {
   if (!meta) return null
 
   const copy = async () => {
-    await Clipboard.write({ string: meta.address })
+    await copyText(meta.address)
     setCopied(true)
     setTimeout(() => setCopied(false), 1800)
   }
 
   const share = async () => {
     const text = `Alamat dompet TMP saya (${NETWORK_NAME}): ${meta.address}`
-    try {
-      if ((await Share.canShare()).value) await Share.share({ title: 'Alamat dompet TMP', text })
-      else await copy()
-    } catch {
-      /* dibatalkan */
-    }
+    // Bila lembar Bagikan tidak tersedia, salin saja ke papan klip.
+    if (!(await shareText('Alamat dompet TMP', text))) await copy()
   }
 
   return (

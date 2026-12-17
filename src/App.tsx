@@ -1,9 +1,7 @@
-import { App as CapApp } from '@capacitor/app'
 import { Loader2 } from 'lucide-react'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { Coin } from './components/Art'
-import { goBack, runBackHandlers } from './lib/back'
 import { useWallet } from './lib/wallet'
 import About from './pages/About'
 import Activity from './pages/Activity'
@@ -37,20 +35,6 @@ function Shell() {
   const [onboarding, setOnboarding] = useState(false)
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const atHome = useRef(true)
-  atHome.current = pathname === '/' || !unlocked || !meta || onboarding
-
-  // Tombol kembali Android: tutup panel yang terbuka, lalu mundur satu halaman, lalu kecilkan aplikasi.
-  useEffect(() => {
-    const listener = CapApp.addListener('backButton', () => {
-      if (runBackHandlers()) return
-      if (!atHome.current) goBack(navigate)
-      else void CapApp.minimizeApp()
-    })
-    return () => {
-      void listener.then((l) => l.remove())
-    }
-  }, [navigate])
 
   // Mulai dari atas setiap kali pindah halaman.
   useLayoutEffect(() => {

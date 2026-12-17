@@ -1,10 +1,9 @@
-import { App as CapApp } from '@capacitor/app'
-import { Preferences } from '@capacitor/preferences'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Address, Hex } from 'viem'
 import { TGE_BLOCK } from '../config'
 import { gapsToRanges, loadActivity, makeChunks, mergeItems, rangesToGaps, saveActivity, scanChunks, type ActItem } from './activity'
 import { explainError, publicClient, readSnapshot, waitReceipt, type Snapshot } from './chain'
+import { onAppActive, storage } from './platform'
 import { requestPersistentStorage } from './pwa'
 import { createVault, loadVault, newPrivateKey, unlockKey, wipeVault, type VaultMeta } from './vault'
 
@@ -62,7 +61,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     ;(async () => {
       const m = await loadVault()
       setMeta(m)
-      const { value } = await Preferences.get({ key: HIDE_KEY })
+      const value = storage.get(HIDE_KEY)
       setHideBalance(value === '1')
       setReady(true)
     })()
@@ -70,7 +69,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
   const toggleHide = useCallback(() => {
     setHideBalance((h) => {
-      void Preferences.set({ key: HIDE_KEY, value: h ? '0' : '1' })
+      storage.set(HIDE_KEY, h ? '0' : '1')
       return !h
     })
   }, [])
@@ -138,21 +137,21 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   }, [unlocked, meta, refresh])
 
   // Kunci otomatis bila aplikasi di latar belakang lebih dari 2 menit; muat ulang saat kembali.
-  useEffect(() => {
-    const h = CapApp.addListener('appStateChange', ({ isActive }) => {
-      if (!isActive) {
-        backgroundAt.current = Date.now()
-        return
-      }
-      const away = backgroundAt.current ? Date.now() - backgroundAt.current : 0
-      backgroundAt.current = null
-      if (away > AUTO_LOCK_MS) setUnlocked(false)
-      else void refresh()
-    })
-    return () => {
-      void h.then((l) => l.remove())
-    }
-  }, [refresh])
+  // Di iPhone, menutup aplikasi Layar Utama atau berpindah aplikasi memicu visibilitychange.
+  useEffect(
+    () =>
+      onAppActive((isActive) => {
+        if (!isActive) {
+          backgroundAt.current = Date.now()
+          return
+        }
+        const away = backgroundAt.current ? Date.now() - backgroundAt.current : 0
+        backgroundAt.current = null
+        if (away > AUTO_LOCK_MS) setUnlocked(false)
+        else void refresh()
+      }),
+    [refresh],
+  )
 
   const unlock = useCallback(async (pin: string) => {
     await unlockKey(pin)
