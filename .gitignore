@@ -12,3 +12,4 @@ android/app/release/
 
 # Laporan internal untuk pimpinan: tidak ikut ke repo publik
 docs/sumber-pdf/laporan.html
+.vercel
