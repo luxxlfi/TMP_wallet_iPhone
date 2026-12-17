@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.log
+.env*
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/release/
+*.keystore
+*.jks
+
+# Laporan internal untuk pimpinan: tidak ikut ke repo publik
+docs/sumber-pdf/laporan.html

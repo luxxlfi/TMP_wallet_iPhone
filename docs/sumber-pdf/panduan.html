@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Panduan Penggunaan TMP Wallet Testnet</title>
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+
+<div class="kepala">
+  <div class="isi">
+    <h1>Panduan Penggunaan<br>TMP Wallet Testnet</h1>
+    <p class="sub">Cara memasang aplikasi, membuat dompet, menerima dan mengirim token uji TMP, serta melakukan stake di HP Android.</p>
+    <p class="meta">Versi aplikasi: 0.1.2-testnet &nbsp;·&nbsp; Jaringan: BNB Smart Chain Testnet (chain 97) &nbsp;·&nbsp; Diperbarui: 16 Desember 2026</p>
+  </div>
+  <img class="logo" src="file:///C:/Users/ASUS/Documents/tmp-wallet-apk/public/images/logo-coin.png" alt="Logo TMP">
+</div>
+
+<div class="kotak kuning">
+  <h4>Baca dulu sebelum mulai</h4>
+  <ul>
+    <li>Token di aplikasi ini adalah <b>token uji</b>. Tidak bernilai, tidak bisa dijual, dan tidak bisa ditukar ke Rupiah.</li>
+    <li><b>Kunci privat</b> adalah satu-satunya cara memulihkan dompet. Simpan sejak hari pertama.</li>
+    <li><b>Admin tidak pernah meminta kunci privat atau PIN Anda.</b> Siapa pun yang memintanya, jangan diberi.</li>
+    <li>Aplikasi hanya untuk HP <b>Android 8.0 ke atas</b>. iPhone belum bisa memakai aplikasi ini.</li>
+  </ul>
+</div>
+
+<h3 style="margin-top:14px">Isi panduan</h3>
+<ol class="daftar-isi">
+  <li>Tentang aplikasi ini</li>
+  <li>Yang perlu disiapkan</li>
+  <li>Memasang aplikasi</li>
+  <li>Aturan keamanan</li>
+  <li>Membuat dompet</li>
+  <li>Mengenal Beranda</li>
+  <li>Menerima TMP</li>
+  <li>Mengirim TMP</li>
+  <li>Stake dan tier akun</li>
+  <li>Token Terkunci dan menarik stake</li>
+  <li>Aktivitas dan Aset</li>
+  <li>Profil dan pengaturan akun</li>
+  <li>Membuka aplikasi dan lupa PIN</li>
+  <li>Memulihkan dompet</li>
+  <li>Fitur yang masih berupa tampilan</li>
+  <li>Tugas penguji dan cara melapor</li>
+  <li>Masalah umum</li>
+  <li>Lampiran: jaringan dan istilah</li>
+</ol>
+
+<h2>1. Tentang aplikasi ini</h2>
+<p>TMP Wallet Testnet adalah aplikasi dompet untuk menguji Token Merah Putih (TMP) sebelum peluncuran resmi. Tampilannya mengikuti rancangan dompet TMP. Saldo, stake, tier, dan riwayat di aplikasi dibaca langsung dari smart contract TMP di jaringan uji BNB Smart Chain Testnet. Jadi setiap transaksi yang Anda lakukan benar-benar tercatat di blockchain uji dan bisa dilihat di situs BscScan.</p>
+<table>
+  <thead><tr><th style="width:58%">Bagian aplikasi</th><th>Status di uji coba ini</th></tr></thead>
+  <tbody>
+    <tr><td>Membuat dompet, PIN, cadangan dan pemulihan kunci</td><td class="ok">Berfungsi</td></tr>
+    <tr><td>Saldo TMP dan tBNB</td><td class="ok">Berfungsi (dibaca dari blockchain)</td></tr>
+    <tr><td>Kirim dan terima TMP; kirim tBNB untuk biaya</td><td class="ok">Berfungsi</td></tr>
+    <tr><td>Stake 3, 12, dan 36 bulan; tier akun</td><td class="ok">Berfungsi</td></tr>
+    <tr><td>Token Terkunci dan menarik stake</td><td class="ok">Berfungsi</td></tr>
+    <tr><td>Aktivitas (riwayat) dan grafik saldo</td><td class="ok">Berfungsi</td></tr>
+    <tr><td>Kartu Keanggotaan</td><td>Kartu tampil sesuai tier; isi kartu belum aktif</td></tr>
+    <tr><td>Reward &amp; Poin, tukar voucher, katalog, SuperApp, TV Rakyat</td><td>Tampilan saja; aktif di tahap berikutnya</td></tr>
+  </tbody>
+</table>
+<p>Yang sengaja tidak ada: harga Rupiah, tombol cairkan, pembayaran dengan TMP, dan bunga atau imbal hasil stake. Sesuai whitepaper, TMP bukan alat pembayaran, dan stake hanya menentukan tier akun.</p>
+
+<h2>2. Yang perlu disiapkan</h2>
+<ul>
+  <li>HP Android 8.0 atau lebih baru, dengan ruang kosong minimal 50 MB.</li>
+  <li>Koneksi internet (kuota atau Wi-Fi).</li>
+  <li>File aplikasi <b>TMP-Wallet-Testnet-0.1.2.apk</b> dari admin.</li>
+  <li>Kertas dan pulpen, atau aplikasi pengelola kata sandi, untuk mencatat kunci privat.</li>
+  <li>Tidak perlu akun Google, email, atau nomor HP. Aplikasi ini tidak memakai login.</li>
+</ul>
+
+<h2>3. Memasang aplikasi</h2>
+<ol>
+  <li>Unduh file <b>TMP-Wallet-Testnet-0.1.2.apk</b> dari pesan atau tautan yang dikirim admin.</li>
+  <li>Ketuk file itu. Jika muncul pesan bahwa HP tidak mengizinkan pemasangan dari sumber ini, ketuk <span class="ui">Setelan</span>, aktifkan <span class="ui">Izinkan dari sumber ini</span>, lalu kembali.</li>
+  <li>Ketuk <span class="ui">Instal</span>.</li>
+  <li>Jika Google Play Protect memberi peringatan, pilih <span class="ui">Detail lainnya</span> lalu <span class="ui">Tetap instal</span>. Peringatan ini muncul karena aplikasi tidak berasal dari Play Store.</li>
+  <li>Setelah selesai, cari ikon <b>TMP Wallet Testnet</b> (koin merah bertuliskan TMP) di layar HP.</li>
+  <li>Demi keamanan, matikan lagi izin <span class="ui">Izinkan dari sumber ini</span> untuk aplikasi yang tadi dipakai membuka file.</li>
+</ol>
+<p class="kecil">Nama tombol bisa sedikit berbeda di tiap merek HP (Samsung, Xiaomi, Oppo, vivo, dan lainnya), tetapi urutannya sama.</p>
+<div class="kotak abu">
+  <h4>Memperbarui aplikasi</h4>
+  <p>Bila admin mengirim versi baru, pasang saja di atas versi lama (ketuk file, lalu <span class="ui">Perbarui</span>). Dompet dan saldo tetap ada. Jangan menghapus aplikasi lama sebelum kunci privat Anda tercatat dengan aman.</p>
+</div>
+
+<h2>4. Aturan keamanan</h2>
+<ul>
+  <li>Jangan pernah memberikan kunci privat atau PIN kepada siapa pun, termasuk admin, panitia, atau orang yang mengaku dari tim TMP.</li>
+  <li>Admin hanya membutuhkan <b>alamat dompet</b> Anda (diawali <span class="mono">0x</span>). Alamat aman dibagikan.</li>
+  <li>Siapa pun yang memegang kunci privat Anda bisa memindahkan semua token di dompet itu.</li>
+  <li>PIN hanya melindungi aplikasi di HP ini. Bila PIN lupa, dompet hanya bisa dibuka lagi dengan kunci privat.</li>
+  <li>Aplikasi terkunci otomatis bila ditinggal lebih dari 2 menit. Buka lagi dengan PIN.</li>
+  <li>Pasang aplikasi hanya dari file yang dikirim admin. Waspadai file APK dari sumber lain.</li>
+  <li>Data dompet sengaja tidak ikut dicadangkan otomatis ke Google. Ganti HP berarti memulihkan dompet dengan kunci privat.</li>
+</ul>
+
+<h2 class="baru">5. Membuat dompet</h2>
+<ol>
+  <li>Buka aplikasi, lalu ketuk <span class="ui">Buat Dompet Baru</span>.</li>
+  <li>Isi nama tampilan, misalnya nama Anda, lalu ketuk <span class="ui">Lanjut</span>. Nama hanya tampil di HP ini.</li>
+  <li>Buat <b>PIN 6 angka</b>, lalu ulangi sekali lagi. Jika keduanya tidak sama, Anda diminta mengulang dari awal. Hindari PIN yang mudah ditebak seperti 123456 atau tanggal lahir.</li>
+  <li>Aplikasi menampilkan <b>kunci privat</b> (64 karakter). Tulis di kertas atau ketuk <span class="ui">Salin kunci</span> lalu simpan di pengelola kata sandi. Centang <span class="ui">Saya sudah menyimpan kunci privat ini di tempat aman</span>, lalu ketuk <span class="ui">Masuk ke Dompet</span>.</li>
+</ol>
+<div class="galeri">
+  <figure class="hp"><div class="layar"><img src="foto/01-sambutan.jpg"></div><figcaption><b>1</b> Layar pembuka</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/02-nama.jpg"></div><figcaption><b>2</b> Isi nama tampilan</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/03-pin.jpg"></div><figcaption><b>3</b> Buat PIN 6 angka</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/04-cadangan-kunci.jpg"></div><figcaption><b>4</b> Simpan kunci privat (disamarkan di panduan ini)</figcaption></figure>
+</div>
+<div class="kotak merah">
+  <h4>Simpan kunci privat dengan benar</h4>
+  <ul>
+    <li>Tanpa kunci privat, dompet tidak bisa dipulihkan bila aplikasi terhapus, HP rusak atau hilang, atau PIN lupa.</li>
+    <li>Jangan simpan kunci sebagai tangkapan layar, karena foto di HP sering tersalin otomatis ke cloud.</li>
+    <li>Jangan kirim kunci lewat chat atau email, termasuk ke admin.</li>
+    <li>Jika memilih <span class="ui">Nanti saja</span>, kunci tetap bisa dilihat dari <b>Profil → Akun &amp; Keamanan → Cadangkan kunci privat</b>. Lakukan secepatnya.</li>
+  </ul>
+</div>
+
+<h2 class="baru">6. Mengenal Beranda</h2>
+<div class="galeri tengah">
+  <figure class="hp"><div class="layar"><img src="foto/05-beranda-kosong.jpg"></div><figcaption><b>1</b> Beranda dompet baru</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/07-beranda-terisi.jpg"></div><figcaption><b>2</b> Setelah diisi token uji</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/08-menu-aksi.jpg"></div><figcaption><b>3</b> Menu tombol koin di tengah</figcaption></figure>
+</div>
+<table>
+  <thead><tr><th style="width:30%">Bagian</th><th>Artinya</th></tr></thead>
+  <tbody>
+    <tr><td>Dompet TMP</td><td>Saldo TMP yang bisa dipakai. Ikon mata menyembunyikan atau menampilkan angka saldo.</td></tr>
+    <tr><td>Label BSC Testnet</td><td>Tanda bahwa aplikasi tersambung ke jaringan uji, bukan jaringan sungguhan.</td></tr>
+    <tr><td>Saldo tBNB (biaya gas)</td><td>Koin uji untuk membayar biaya setiap transaksi. Tanpa tBNB, Anda tidak bisa mengirim atau stake.</td></tr>
+    <tr><td>Terkunci di staking</td><td>Jumlah TMP yang sedang di-stake.</td></tr>
+    <tr><td>Buka kunci berikutnya</td><td>Tanggal stake terdekat bisa ditarik. Tombol <span class="ui">Stake</span> membuka halaman stake.</td></tr>
+    <tr><td>Ikon layanan dan banner TV</td><td>Kafe Rakyat, Konser &amp; Event, dan lainnya. Masih berupa tampilan (lihat bagian 15).</td></tr>
+    <tr><td>Menu bawah</td><td><span class="ui">Beranda</span>, <span class="ui">Aset</span>, tombol koin di tengah, <span class="ui">Aktivitas</span>, dan <span class="ui">Profil</span>.</td></tr>
+    <tr><td>Tombol koin di tengah</td><td>Membuka <b>Aksi TMP</b>: Kirim TMP, Terima TMP, Stake TMP, dan Token Terkunci.</td></tr>
+  </tbody>
+</table>
+<p>Saldo diperbarui otomatis sekitar setiap 15 detik selama aplikasi terbuka.</p>
+
+<h2>7. Menerima TMP</h2>
+<div class="dampingan">
+  <div class="teks">
+    <ol>
+      <li>Ketuk tombol koin di tengah, lalu <span class="ui">Terima TMP</span>.</li>
+      <li>Ketuk <span class="ui">Salin</span> atau <span class="ui">Bagikan</span> untuk mengirim alamat dompet (0x…) ke admin. Pengirim juga bisa memindai kode QR di layar ini.</li>
+      <li>Tunggu sampai saldo bertambah, biasanya kurang dari satu menit.</li>
+      <li>Kiriman tercatat di <span class="ui">Aktivitas</span>. Kiriman dari admin tercatat sebagai <b>Token uji dari Dompet Master</b>.</li>
+    </ol>
+    <h3>Menerima dari MetaMask atau dompet lain</h3>
+    <p>TMP adalah token standar BEP-20, jadi bisa dikirim dari MetaMask atau dompet lain ke alamat Anda, dengan syarat:</p>
+    <ul>
+      <li>Pengirim memakai jaringan <b>BNB Smart Chain Testnet (chain 97)</b>, bukan BNB Smart Chain biasa. Kiriman di jaringan lain tidak akan muncul.</li>
+      <li>Pengirim punya TMP dan sedikit tBNB untuk biaya. Agar TMP tampil di MetaMask, buka <b>tmp-tambah-metamask.vercel.app</b> lalu ketuk <span class="ui">Tambahkan TMP ke MetaMask</span>.</li>
+      <li>Alamat tujuan diambil dari halaman <span class="ui">Terima TMP</span> (Salin atau pindai QR).</li>
+    </ul>
+    <p class="kecil">Aplikasi juga bisa menerima tBNB, dan mengirimnya lewat pilihan <span class="ui">tBNB (biaya gas)</span> di halaman Kirim. Sisakan sedikit tBNB untuk biaya transaksi Anda sendiri.</p>
+  </div>
+  <div class="foto">
+    <figure class="hp"><div class="layar"><img src="foto/06-terima.jpg"></div><figcaption>Halaman Terima TMP</figcaption></figure>
+  </div>
+</div>
+
+<h2 class="baru">8. Mengirim TMP</h2>
+<ol>
+  <li>Ketuk tombol koin di tengah, lalu <span class="ui">Kirim TMP</span>. Pastikan pilihan <span class="ui">TMP</span> di bagian atas aktif. Pilihan <span class="ui">tBNB (biaya gas)</span> dipakai untuk mengirim tBNB.</li>
+  <li>Tempel alamat tujuan (0x…, 42 karakter) di <b>Alamat tujuan</b>. Tombol di sebelah kanan kolom langsung menempelkan alamat yang sudah disalin.</li>
+  <li>Isi <b>Jumlah</b>, atau ketuk <span class="ui">Maks</span> untuk mengirim seluruh saldo. Perkiraan biaya jaringan tampil di bawahnya.</li>
+  <li>Ketuk <span class="ui">Lanjut</span>, periksa ringkasannya, lalu ketuk <span class="ui">Kirim Sekarang</span>.</li>
+  <li>Masukkan PIN. Setelah muncul <b>TMP terkirim</b>, ketuk <span class="ui">Lihat di BscScan</span> untuk melihat buktinya, atau <span class="ui">Selesai</span>.</li>
+</ol>
+<div class="galeri">
+  <figure class="hp"><div class="layar"><img src="foto/09-kirim.jpg"></div><figcaption><b>1</b> Isi alamat dan jumlah</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/10-periksa-kiriman.jpg"></div><figcaption><b>2</b> Periksa kiriman</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/11-pin-transaksi.jpg"></div><figcaption><b>3</b> Masukkan PIN</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/12-terkirim.jpg"></div><figcaption><b>4</b> TMP terkirim</figcaption></figure>
+</div>
+<div class="kotak merah">
+  <h4>Kiriman tidak bisa dibatalkan</h4>
+  <p>Transaksi di blockchain bersifat final. Sebelum mengirim, cocokkan beberapa karakter awal dan akhir alamat tujuan. Biaya kirim sekitar 0,000005 tBNB, jadi saldo 0,002 tBNB cukup untuk puluhan transaksi.</p>
+</div>
+
+<h2 class="baru">9. Stake dan tier akun</h2>
+<p><b>Stake</b> berarti mengunci TMP di smart contract selama waktu tertentu. Stake tidak memberi bunga. Stake menentukan <b>tier akun</b>: makin lama dikunci, makin besar bobotnya. Poin tier dihitung dari jumlah TMP dikali bobot, dan poin dari beberapa stake dijumlahkan.</p>
+<div style="display:flex; gap:6mm; align-items:flex-start">
+  <table style="flex:1">
+    <thead><tr><th>Lama kunci</th><th class="n">Bobot</th><th class="n">1.000.000 TMP menjadi</th></tr></thead>
+    <tbody>
+      <tr><td>3 bulan</td><td class="n">×1</td><td class="n">1.000.000 poin</td></tr>
+      <tr><td>12 bulan</td><td class="n">×2</td><td class="n">2.000.000 poin</td></tr>
+      <tr><td>36 bulan</td><td class="n">×4</td><td class="n">4.000.000 poin</td></tr>
+    </tbody>
+  </table>
+  <table style="flex:1">
+    <thead><tr><th>Tier</th><th class="n">Poin tier minimal</th></tr></thead>
+    <tbody>
+      <tr><td>Warga</td><td class="n">0 (tier awal)</td></tr>
+      <tr><td>Penggerak</td><td class="n">500.000</td></tr>
+      <tr><td>Pelopor</td><td class="n">5.000.000</td></tr>
+      <tr><td>Tokoh</td><td class="n">50.000.000</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="dampingan">
+  <div class="teks">
+    <h3>Cara stake</h3>
+    <ol>
+      <li>Ketuk tombol koin di tengah, lalu <span class="ui">Stake TMP</span>. Bisa juga lewat tombol <span class="ui">Stake</span> di Beranda.</li>
+      <li>Isi <b>Jumlah yang di-stake</b>, lalu pilih <b>Lama kunci</b>: 3, 12, atau 36 bulan.</li>
+      <li>Periksa ringkasannya: tambahan poin tier, tier setelah stake, dan tanggal <b>Terbuka kembali</b>.</li>
+      <li>Ketuk tombol <span class="ui">Stake … TMP</span>, lalu masukkan PIN.</li>
+      <li>Setelah muncul <b>Stake berhasil</b>, tier dan poin langsung diperbarui.</li>
+    </ol>
+    <div class="kotak kuning">
+      <h4>Penting</h4>
+      <p>Token yang di-stake <b>tidak bisa ditarik sebelum tanggal buka</b>, oleh siapa pun, termasuk admin. Lama kunci sudah tetap di smart contract dan tidak bisa dipersingkat. Biaya stake sekitar 0,00003 tBNB.</p>
+    </div>
+  </div>
+  <div class="foto">
+    <figure class="hp"><div class="layar"><img src="foto/13-stake.jpg"></div><figcaption><b>1</b> Isi jumlah dan lama kunci</figcaption></figure>
+    <figure class="hp"><div class="layar"><img src="foto/14-stake-berhasil.jpg"></div><figcaption><b>2</b> Stake berhasil</figcaption></figure>
+  </div>
+</div>
+<h3>Paket uji 15 juta TMP</h3>
+<p>Setiap penguji menerima 15.000.000 TMP. Jumlah ini cukup untuk mencoba ketiga lama kunci dan naik dari Warga sampai Tokoh:</p>
+<table>
+  <thead><tr><th>Langkah</th><th class="n">Jumlah TMP</th><th class="n">Total poin tier</th><th>Tier</th></tr></thead>
+  <tbody>
+    <tr><td>Stake 3 bulan (×1)</td><td class="n">500.000</td><td class="n">500.000</td><td>Penggerak</td></tr>
+    <tr><td>Tambah stake 12 bulan (×2)</td><td class="n">2.250.000</td><td class="n">5.000.000</td><td>Pelopor</td></tr>
+    <tr><td>Tambah stake 36 bulan (×4)</td><td class="n">11.250.000</td><td class="n">50.000.000</td><td>Tokoh</td></tr>
+    <tr><td>Sisa di dompet untuk mengirim dan uji lain</td><td class="n">1.000.000</td><td class="n">–</td><td>–</td></tr>
+    <tr class="total"><td>Total</td><td class="n">15.000.000</td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<h2 class="baru">10. Token Terkunci dan menarik stake</h2>
+<ul>
+  <li>Buka lewat tombol koin di tengah, lalu <span class="ui">Token Terkunci</span>. Halaman ini menampilkan total terkunci, jumlah kunci aktif, jumlah yang bisa ditarik sekarang, dan daftar setiap stake beserta tanggal <b>Terbuka</b>.</li>
+  <li>Setelah tanggal buka lewat, status berubah menjadi <b>Bisa ditarik</b> dan muncul tombol <span class="ui">Tarik ke Dompet</span>. Ketuk tombol itu lalu masukkan PIN. Semua stake yang sudah terbuka ditarik sekaligus.</li>
+  <li>Setelah ditarik, poin tier dari stake itu hilang sehingga tier bisa turun. Contoh: setelah stake 3 bulan (500.000 TMP) ditarik, tier turun dari Tokoh ke Pelopor.</li>
+  <li>Tanggal di foto hanya contoh. Stake 3 bulan yang dibuat 16 Des 2026 baru terbuka 18 Mar 2027.</li>
+</ul>
+<div class="galeri tengah">
+  <figure class="hp"><div class="layar"><img src="foto/15-token-terkunci.jpg"></div><figcaption><b>1</b> Daftar stake dan tanggal buka</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/28-siap-tarik.jpg"></div><figcaption><b>2</b> Stake sudah bisa ditarik</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/29-tarik-berhasil.jpg"></div><figcaption><b>3</b> Token kembali ke dompet</figcaption></figure>
+</div>
+
+<h2>11. Aktivitas dan Aset</h2>
+<div class="dampingan">
+  <div class="teks">
+    <h3>Aktivitas</h3>
+    <ul>
+      <li>Menampilkan semua transaksi TMP: kiriman masuk dan keluar, stake, dan penarikan. Ada filter <span class="ui">Semua</span>, <span class="ui">Transaksi</span>, <span class="ui">Stake</span>, dan <span class="ui">Reward</span>.</li>
+      <li>Ketuk satu transaksi untuk membukanya di BscScan. Ikon putar di kanan atas memuat ulang daftar.</li>
+      <li>Pesan <b>Sebagian riwayat lama belum termuat</b> bisa muncul karena server publik kadang tidak menyimpan riwayat lama. Aplikasi mencoba lagi otomatis setiap 2 menit. Saldo dan stake tetap akurat. Riwayat lengkap ada di tombol <span class="ui">Lihat riwayat lengkap di BscScan</span>.</li>
+    </ul>
+    <h3>Aset</h3>
+    <ul>
+      <li>Menampilkan total TMP (tersedia dan terkunci), grafik saldo (24 Jam, 7 Hari, 30 Hari, 1 Tahun), dan tier akun.</li>
+      <li>Grafik menunjukkan <b>saldo TMP Anda, bukan harga</b>. Token uji tidak punya harga.</li>
+    </ul>
+  </div>
+  <div class="foto">
+    <figure class="hp"><div class="layar"><img src="foto/17-aktivitas.jpg"></div><figcaption>Aktivitas</figcaption></figure>
+    <figure class="hp"><div class="layar"><img src="foto/16-aset.jpg"></div><figcaption>Aset Saya</figcaption></figure>
+  </div>
+</div>
+
+<h2 class="baru">12. Profil dan pengaturan akun</h2>
+<div class="galeri">
+  <figure class="hp"><div class="layar"><img src="foto/18-profil.jpg"></div><figcaption><b>1</b> Profil Saya</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/19-kartu.jpg"></div><figcaption><b>2</b> Kartu Keanggotaan</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/20-keamanan.jpg"></div><figcaption><b>3</b> Akun &amp; Keamanan</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/21-lihat-kunci.jpg"></div><figcaption><b>4</b> Cadangkan kunci privat (disamarkan)</figcaption></figure>
+</div>
+<table>
+  <thead><tr><th style="width:30%">Menu di Profil</th><th>Fungsi</th></tr></thead>
+  <tbody>
+    <tr><td>Akun &amp; Keamanan</td><td>Salin alamat dompet, ubah nama tampilan, ganti PIN (PIN lama lalu PIN baru dua kali), cadangkan kunci privat (perlu PIN), dan hapus dompet dari HP ini.</td></tr>
+    <tr><td>Jaringan BSC Testnet</td><td>Status sambungan ke jaringan uji. Titik hijau berarti tersambung.</td></tr>
+    <tr><td>Kartu Keanggotaan TMP</td><td>Kartu digital yang warnanya mengikuti tier. Fitur isi kartu dari TMP belum aktif.</td></tr>
+    <tr><td>Riwayat Aktivitas</td><td>Sama dengan menu Aktivitas.</td></tr>
+    <tr><td>Reward &amp; Poin</td><td>Tampilan program poin, belum aktif.</td></tr>
+    <tr><td>Pusat Bantuan</td><td>Tanya jawab singkat di dalam aplikasi.</td></tr>
+    <tr><td>Tentang TMP</td><td>Informasi aplikasi dan token.</td></tr>
+    <tr><td>Keluar (kunci aplikasi)</td><td>Mengunci aplikasi. Dompet tidak terhapus, buka lagi dengan PIN.</td></tr>
+  </tbody>
+</table>
+<p class="kecil">ID TMP di profil (misalnya TMP451270) hanya penanda singkat di aplikasi. Untuk menerima token, selalu gunakan alamat dompet yang diawali 0x.</p>
+<div class="kotak merah">
+  <h4>Sebelum menekan "Hapus dompet dari HP ini"</h4>
+  <p>Menu ini menghapus kunci dari HP. Token Anda tetap ada di blockchain, tetapi hanya bisa dibuka lagi dengan kunci privat. Pastikan kunci privat sudah dicatat dan dicek sebelum menghapus.</p>
+</div>
+
+<h2>13. Membuka aplikasi dan lupa PIN</h2>
+<div class="dampingan">
+  <div class="teks">
+    <ul>
+      <li>Setiap kali aplikasi dibuka, atau setelah 2 menit ditinggal, masukkan PIN untuk membuka dompet.</li>
+      <li>Setelah beberapa kali salah PIN, aplikasi meminta Anda menunggu: <b>Terlalu banyak percobaan. Coba lagi dalam … detik</b>.</li>
+      <li>Lupa PIN: ketuk <span class="ui">Lupa PIN?</span>, lalu <span class="ui">Hapus &amp; pulihkan dengan kunci privat</span>. PIN tidak bisa direset. Tanpa kunci privat, token uji di dompet itu hilang.</li>
+    </ul>
+  </div>
+  <div class="foto">
+    <figure class="hp"><div class="layar"><img src="foto/26-buka-kunci.jpg"></div><figcaption>Masukkan PIN</figcaption></figure>
+    <figure class="hp"><div class="layar"><img src="foto/27-lupa-pin.jpg"></div><figcaption>Lupa PIN</figcaption></figure>
+  </div>
+</div>
+
+<h2>14. Memulihkan dompet</h2>
+<div class="dampingan">
+  <div class="teks">
+    <p>Gunakan cara ini bila ganti HP, aplikasi terhapus, atau lupa PIN.</p>
+    <ol>
+      <li>Pasang aplikasi, lalu ketuk <span class="ui">Pulihkan dengan Kunci Privat</span>.</li>
+      <li>Isi nama tampilan dan tempel kunci privat (64 karakter, boleh diawali 0x), lalu ketuk <span class="ui">Lanjut</span>.</li>
+      <li>Buat PIN baru dan ulangi sekali lagi.</li>
+      <li>Saldo, stake, dan tier langsung muncul karena dibaca dari blockchain. Riwayat Aktivitas dimuat ulang dalam sekitar satu menit.</li>
+    </ol>
+    <p>Alamat dompet setelah dipulihkan sama persis dengan alamat lama.</p>
+  </div>
+  <div class="foto">
+    <figure class="hp"><div class="layar"><img src="foto/30-pulihkan.jpg"></div><figcaption>Pulihkan dompet</figcaption></figure>
+  </div>
+</div>
+
+<section class="utuh">
+<h2>15. Fitur yang masih berupa tampilan</h2>
+<p>Halaman berikut menunjukkan rencana layanan TMP. Tombolnya bisa diketuk, tetapi hanya menampilkan penjelasan. Penukaran benefit (TMP dibakar, mitra menerima Rupiah) dan klaim reward membutuhkan server TMP yang akan aktif di tahap berikutnya. Item dan angka di halaman ini masih contoh. Masukan tentang tampilannya tetap kami terima.</p>
+<div class="galeri">
+  <figure class="hp"><div class="layar"><img src="foto/22-reward.jpg"></div><figcaption>Reward &amp; Poin</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/23-superapp.jpg"></div><figcaption>SuperApp</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/24-tv.jpg"></div><figcaption>TV Rakyat</figcaption></figure>
+  <figure class="hp"><div class="layar"><img src="foto/25-katalog.jpg"></div><figcaption>Katalog Kafe Rakyat</figcaption></figure>
+</div>
+</section>
+
+<section class="utuh">
+<h2>16. Tugas penguji dan cara melapor</h2>
+<p>Centang setiap tugas setelah selesai. Catat bila ada yang tidak sesuai.</p>
+<ul class="cek">
+  <li>Pasang aplikasi, buat dompet, dan catat kunci privat di tempat aman.</li>
+  <li>Kirim alamat dompet (0x…) ke admin dari halaman <span class="ui">Terima TMP</span>.</li>
+  <li>Pastikan 15.000.000 TMP dan 0,002 tBNB masuk, dan tercatat sebagai <b>Token uji dari Dompet Master</b> di Aktivitas.</li>
+  <li>Kirim 1.000 TMP ke penguji lain (alamatnya dari admin), lalu minta penerima memastikan token masuk.</li>
+  <li>Stake 500.000 TMP selama 3 bulan. Tier harus menjadi <b>Penggerak</b>.</li>
+  <li>Stake 2.250.000 TMP selama 12 bulan. Tier harus menjadi <b>Pelopor</b>.</li>
+  <li>Stake 11.250.000 TMP selama 36 bulan. Tier harus menjadi <b>Tokoh</b>.</li>
+  <li>Buka <span class="ui">Token Terkunci</span>: harus ada 3 stake dengan tanggal buka masing-masing.</li>
+  <li>Buka <span class="ui">Aset</span> dan <span class="ui">Aktivitas</span>: angka harus cocok (sisa tersedia 999.000 TMP). Buka satu transaksi di BscScan.</li>
+  <li>Buka <span class="ui">Profil → Kartu Keanggotaan TMP</span>: kartu harus menunjukkan Tier Tokoh.</li>
+  <li>Tinggalkan aplikasi lebih dari 2 menit, lalu buka lagi. Aplikasi harus meminta PIN.</li>
+  <li>Coba halaman Reward, SuperApp, TV Rakyat, dan katalog. Beri masukan tentang tampilannya.</li>
+  <li>Opsional, hanya bila kunci privat sudah dicatat dan dicek: hapus dompet lalu pulihkan. Saldo, stake, dan tier harus kembali.</li>
+  <li>Setelah tanggal buka stake 3 bulan, tarik stake itu ke dompet. Tier harus turun ke Pelopor.</li>
+</ul>
+</section>
+<section class="utuh">
+<h3>Cara melaporkan masalah</h3>
+<p>Kirim ke admin:</p>
+<ul>
+  <li>Alamat dompet Anda (0x…). <b>Jangan kirim kunci privat atau PIN.</b></li>
+  <li>Merek HP dan versi Android.</li>
+  <li>Waktu kejadian dan langkah yang Anda lakukan sebelum masalah muncul.</li>
+  <li>Pesan yang tampil dan tangkapan layarnya. Pastikan kunci privat tidak terlihat di tangkapan layar.</li>
+  <li>Tautan BscScan transaksi bila ada (tombol <span class="ui">Lihat di BscScan</span>).</li>
+</ul>
+</section>
+
+<h2>17. Masalah umum</h2>
+<table class="sempit">
+  <thead><tr><th style="width:27%">Masalah</th><th style="width:30%">Penyebab yang mungkin</th><th>Yang perlu dilakukan</th></tr></thead>
+  <tbody>
+    <tr><td>Play Protect memblokir pemasangan</td><td>Aplikasi tidak berasal dari Play Store</td><td>Pilih <span class="ui">Detail lainnya</span>, lalu <span class="ui">Tetap instal</span>.</td></tr>
+    <tr><td>Muncul "Aplikasi tidak terinstal"</td><td>Android di bawah 8.0, ruang penuh, atau versi lama bertanda tangan berbeda</td><td>Cek versi Android dan ruang kosong. Hubungi admin. Jangan hapus aplikasi lama sebelum kunci privat tercatat.</td></tr>
+    <tr><td>Saldo belum bertambah setelah dikirimi</td><td>Transaksi belum masuk blok, atau dikirim di jaringan lain</td><td>Tunggu sekitar 1 menit. Pastikan pengirim memakai BNB Smart Chain Testnet (chain 97) dan alamatnya benar.</td></tr>
+    <tr><td>"Saldo tBNB tidak cukup untuk biaya jaringan"</td><td>tBNB habis</td><td>Minta tBNB ke admin.</td></tr>
+    <tr><td>"Jaringan sedang bermasalah"</td><td>Internet terputus atau server publik sibuk</td><td>Periksa internet lalu coba lagi. Aplikasi otomatis berpindah ke server cadangan.</td></tr>
+    <tr><td>"Sebagian riwayat lama belum termuat"</td><td>Server publik tidak menyimpan riwayat lama</td><td>Tunggu, aplikasi mencoba lagi tiap 2 menit. Lihat riwayat lengkap di BscScan.</td></tr>
+    <tr><td>"Terlalu banyak percobaan"</td><td>PIN salah beberapa kali</td><td>Tunggu sesuai hitungan detik, lalu coba lagi.</td></tr>
+    <tr><td>Lupa PIN</td><td>PIN tidak bisa direset</td><td>Pulihkan dompet dengan kunci privat (bagian 14).</td></tr>
+    <tr><td>Stake tidak bisa ditarik</td><td>Belum lewat tanggal buka</td><td>Tunggu sampai tanggal di Token Terkunci.</td></tr>
+    <tr><td>Salah alamat saat mengirim</td><td>Transaksi blockchain tidak bisa dibatalkan</td><td>Laporkan ke admin beserta tautan BscScan-nya.</td></tr>
+    <tr><td>HP hilang atau ganti HP</td><td>Kunci hanya tersimpan di HP lama</td><td>Pasang aplikasi di HP baru, lalu pulihkan dengan kunci privat.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="baru">18. Lampiran: jaringan dan istilah</h2>
+<table>
+  <thead><tr><th style="width:30%">Informasi jaringan</th><th>Nilai</th></tr></thead>
+  <tbody>
+    <tr><td>Jaringan</td><td>BNB Smart Chain Testnet</td></tr>
+    <tr><td>Chain ID</td><td>97</td></tr>
+    <tr><td>Koin biaya</td><td>tBNB (koin uji, tidak bernilai)</td></tr>
+    <tr><td>Penjelajah blok</td><td>testnet.bscscan.com</td></tr>
+    <tr><td>Token</td><td>Token Merah Putih (TMP), 18 desimal</td></tr>
+    <tr><td>Alamat kontrak TMP</td><td class="mono">0x43acbD416796408Dc7D2Cac207fc1e62EF697253</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th style="width:30%">Istilah</th><th>Arti sederhana</th></tr></thead>
+  <tbody>
+    <tr><td>Dompet</td><td>Tempat menyimpan token di blockchain. Di aplikasi ini, kuncinya tersimpan terenkripsi di HP Anda.</td></tr>
+    <tr><td>Alamat dompet</td><td>Nomor tujuan untuk menerima token, diawali 0x dan terdiri dari 42 karakter. Aman dibagikan.</td></tr>
+    <tr><td>Kunci privat</td><td>Kunci rahasia pemilik dompet. Siapa pun yang memegangnya menguasai isi dompet. Jangan dibagikan.</td></tr>
+    <tr><td>PIN</td><td>Enam angka untuk membuka aplikasi dan menyetujui transaksi di HP ini.</td></tr>
+    <tr><td>tBNB dan biaya jaringan</td><td>Koin uji untuk membayar biaya setiap transaksi di BNB Smart Chain Testnet.</td></tr>
+    <tr><td>Stake</td><td>Mengunci TMP di smart contract selama 3, 12, atau 36 bulan untuk menaikkan tier.</td></tr>
+    <tr><td>Poin tier dan tier</td><td>Poin tier adalah jumlah TMP yang di-stake dikali bobot. Tier adalah tingkatan akun: Warga, Penggerak, Pelopor, atau Tokoh.</td></tr>
+    <tr><td>BscScan</td><td>Situs publik untuk melihat semua transaksi di blockchain.</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>
