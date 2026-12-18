@@ -26,20 +26,22 @@ export function PinPad({ onComplete, busy, error, resetKey, dark }: PinPadProps)
   }
 
   const keyCls = dark
-    ? 'bg-white/10 text-white active:bg-white/20'
-    : 'bg-merah-50 text-tinta active:bg-merah-100'
+    ? 'bg-white/12 text-white ring-1 ring-white/20 active:bg-white/25'
+    : 'bg-merah-50 text-tinta ring-1 ring-merah-100 active:bg-merah-100'
+  const keyBase =
+    'flex h-[72px] w-[72px] items-center justify-center rounded-full text-[30px] font-bold leading-none transition active:scale-95 select-none'
 
   return (
-    <div className="flex flex-col items-center">
-      <div className="mb-2 flex gap-3" aria-label="PIN">
+    <div className="flex w-full flex-col items-center">
+      <div className="mb-3 flex gap-4" aria-label="PIN">
         {Array.from({ length: PIN_LENGTH }).map((_, i) => (
           <span
             key={i}
-            className={`h-3.5 w-3.5 rounded-full border-2 transition ${
+            className={`h-4 w-4 rounded-full border-2 transition ${
               i < pin.length
                 ? dark
-                  ? 'border-white bg-white'
-                  : 'border-merah-600 bg-merah-600'
+                  ? 'scale-110 border-white bg-white'
+                  : 'scale-110 border-merah-600 bg-merah-600'
                 : dark
                   ? 'border-white/60'
                   : 'border-merah-300'
@@ -47,25 +49,27 @@ export function PinPad({ onComplete, busy, error, resetKey, dark }: PinPadProps)
           />
         ))}
       </div>
-      <div className={`mb-3 h-5 text-sm font-semibold ${dark ? 'text-merah-100' : 'text-merah-600'}`}>
+      <div className={`mb-4 flex h-5 items-center text-sm font-semibold ${dark ? 'text-merah-100' : 'text-merah-600'}`}>
         {busy ? <Loader2 className="animate-spin" size={18} /> : error}
       </div>
-      <div className="grid w-full max-w-[300px] grid-cols-3 gap-3">
+      <div className="grid w-full max-w-[312px] grid-cols-3 place-items-center gap-x-6 gap-y-3.5">
         {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
-          <button key={d} onClick={() => press(d)} className={`h-14 rounded-2xl text-2xl font-bold ${keyCls}`}>
+          <button key={d} onClick={() => press(d)} className={`${keyBase} ${keyCls}`}>
             {d}
           </button>
         ))}
         <span />
-        <button onClick={() => press('0')} className={`h-14 rounded-2xl text-2xl font-bold ${keyCls}`}>
+        <button onClick={() => press('0')} className={`${keyBase} ${keyCls}`}>
           0
         </button>
         <button
           onClick={() => !busy && setPin((p) => p.slice(0, -1))}
-          className={`flex h-14 items-center justify-center rounded-2xl ${dark ? 'text-white' : 'text-redup'}`}
+          className={`flex h-[72px] w-[72px] items-center justify-center rounded-full transition active:scale-95 ${
+            dark ? 'text-white active:bg-white/15' : 'text-redup active:bg-merah-50'
+          }`}
           aria-label="Hapus"
         >
-          <Delete size={24} />
+          <Delete size={30} />
         </button>
       </div>
     </div>
